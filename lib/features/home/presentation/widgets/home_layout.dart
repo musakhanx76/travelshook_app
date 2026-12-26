@@ -40,37 +40,6 @@ class HomeGutter extends StatelessWidget {
   }
 }
 
-/// Makes a whole card or row one button, for touch and for screen readers.
-class HomeTappable extends StatelessWidget {
-  const HomeTappable({
-    super.key,
-    required this.onTap,
-    required this.child,
-    this.shape = const RoundedRectangleBorder(borderRadius: AppRadius.card),
-    this.color = Colors.transparent,
-  });
-
-  final VoidCallback onTap;
-  final Widget child;
-  final ShapeBorder shape;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return MergeSemantics(
-      child: Semantics(
-        button: true,
-        child: Material(
-          color: color,
-          shape: shape,
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(onTap: onTap, child: child),
-        ),
-      ),
-    );
-  }
-}
-
 /// A section title with an optional "See all" link.
 class HomeSectionHeader extends StatelessWidget {
   const HomeSectionHeader({

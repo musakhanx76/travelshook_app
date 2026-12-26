@@ -1,12 +1,14 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../home_providers.dart';
 import 'home_layout.dart';
 
-/// The website's five booking steps, the notes UK customers need before they
-/// book, and the page's one main action.
-class HomeFooter extends StatelessWidget {
+/// The website's five booking steps, the page's main action, and notes to read
+/// before booking.
+class HomeFooter extends ConsumerWidget {
   const HomeFooter({super.key, required this.onContact});
 
   final VoidCallback onContact;
@@ -19,7 +21,9 @@ class HomeFooter extends StatelessWidget {
     ('Prepare for your trip', 'Check your documents and travel details.'),
   ];
 
-  static const _notes = [
+  /// Not approved by the company. Hidden unless [showDraftNoticesProvider] is
+  /// on, and labelled as a draft when shown.
+  static const _draftNotes = [
     'Prices are a guide. They are per person, based on two adults sharing, '
         'and can change until your booking is confirmed.',
     'Not every trip has the same financial protection. Ask us whether ATOL '
@@ -29,8 +33,9 @@ class HomeFooter extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = ShadTheme.of(context);
+    final showDraft = ref.watch(showDraftNoticesProvider);
     return ColoredBox(
       color: theme.colorScheme.card,
       child: Padding(
@@ -55,11 +60,20 @@ class HomeFooter extends StatelessWidget {
             const SizedBox(height: AppSpacing.xxl),
             const _Heading('Before you book'),
             const SizedBox(height: AppSpacing.sm),
-            for (final note in _notes)
-              Padding(
-                padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                child: Text(note, style: theme.textTheme.muted),
-              ),
+            Text(
+              'This is a preview. All trips and prices are examples.',
+              style: theme.textTheme.muted,
+            ),
+            if (showDraft) ...[
+              const SizedBox(height: AppSpacing.md),
+              Text('Draft wording, not approved', style: theme.textTheme.small),
+              const SizedBox(height: AppSpacing.xs),
+              for (final note in _draftNotes)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: Text(note, style: theme.textTheme.muted),
+                ),
+            ],
           ],
         ),
       ),

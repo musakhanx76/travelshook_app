@@ -3,9 +3,9 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/home_models.dart';
-import 'home_layout.dart';
+import 'home_tappable.dart';
 import 'price_text.dart';
-import 'trip_artwork.dart';
+import 'trip_picture.dart';
 
 /// A picture-led card for the "Popular destinations" carousel.
 class DestinationCard extends StatelessWidget {
@@ -27,6 +27,7 @@ class DestinationCard extends StatelessWidget {
       width: width,
       child: HomeTappable(
         onTap: onTap,
+        showInk: false,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -34,7 +35,12 @@ class DestinationCard extends StatelessWidget {
               borderRadius: AppRadius.card,
               child: AspectRatio(
                 aspectRatio: 4 / 3,
-                child: TripArtwork(scene: destination.scene),
+                child: PressTint(
+                  child: TripPicture(
+                    scene: destination.scene,
+                    imageAsset: destination.imageAsset,
+                  ),
+                ),
               ),
             ),
             const SizedBox(height: AppSpacing.md),

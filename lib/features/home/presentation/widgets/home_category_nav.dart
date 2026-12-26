@@ -4,6 +4,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/home_link.dart';
 import 'home_layout.dart';
+import 'home_tappable.dart';
 
 /// The website's main menu as a row of buttons that scrolls sideways.
 class HomeCategoryNav extends StatelessWidget {

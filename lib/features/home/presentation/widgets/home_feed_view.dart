@@ -25,8 +25,8 @@ class HomeFeedView extends StatelessWidget {
   /// Off for search results, where "See all" would drop the search.
   final bool showSeeAll;
 
-  VoidCallback? _seeAll(HomeCategory category) =>
-      showSeeAll ? () => onOpen(CategoryLink(category)) : null;
+  VoidCallback? _seeAll(HomeLink link) =>
+      showSeeAll ? () => onOpen(link) : null;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +50,7 @@ class HomeFeedView extends StatelessWidget {
         HomeSectionHeader(
           title: 'Popular destinations',
           seeAllLabel: 'See all top destinations',
-          onSeeAll: _seeAll(HomeCategory.topDestinations),
+          onSeeAll: _seeAll(const CategoryLink(HomeCategory.topDestinations)),
         ),
         const SizedBox(height: AppSpacing.sm),
         SingleChildScrollView(
@@ -80,7 +80,7 @@ class HomeFeedView extends StatelessWidget {
         HomeSectionHeader(
           title: 'Umrah packages',
           seeAllLabel: 'See all Hajj and Umrah packages',
-          onSeeAll: _seeAll(HomeCategory.hajjUmrah),
+          onSeeAll: _seeAll(const CategoryLink(HomeCategory.hajjUmrah)),
         ),
         const SizedBox(height: AppSpacing.sm),
         HomeGutter(
@@ -108,8 +108,8 @@ class HomeFeedView extends StatelessWidget {
       children: [
         HomeSectionHeader(
           title: 'Latest deals',
-          seeAllLabel: 'See all holidays',
-          onSeeAll: _seeAll(HomeCategory.holidays),
+          seeAllLabel: 'See all deals',
+          onSeeAll: _seeAll(const AllDealsLink()),
         ),
         for (final deal in feed.deals)
           DealRow(
@@ -128,7 +128,7 @@ class HomeFeedView extends StatelessWidget {
         HomeSectionHeader(
           title: 'Flights from the UK',
           seeAllLabel: 'See all flights',
-          onSeeAll: _seeAll(HomeCategory.flights),
+          onSeeAll: _seeAll(const CategoryLink(HomeCategory.flights)),
         ),
         for (final (index, fare) in feed.flights.indexed) ...[
           if (index > 0) const HomeGutter(child: HomeDivider()),

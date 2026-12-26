@@ -4,6 +4,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/home_models.dart';
 import 'home_layout.dart';
+import 'home_tappable.dart';
 import 'price_text.dart';
 
 /// One fare in "Flights from the UK". Text only, so prices are quick to scan.

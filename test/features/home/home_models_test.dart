@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:travelshook_app/features/home/data/mock_hero_slides.dart';
 import 'package:travelshook_app/features/home/data/mock_home_repository.dart';
 import 'package:travelshook_app/features/home/domain/home_link.dart';
 import 'package:travelshook_app/features/home/domain/home_models.dart';
@@ -37,6 +38,41 @@ void main() {
     );
     expect(feed.deals.first.link.path, '/deals/baku-winter-city-break');
     expect(feed.flights.first.link.path, '/flights/london-heathrow-to-jeddah');
+  });
+
+  group('hero slides', () {
+    test('Umrah comes first, and every slug is unique', () {
+      expect(mockHeroSlides.first.scene, TripScene.domes);
+      expect(
+        mockHeroSlides.first.link,
+        const CategoryLink(HomeCategory.hajjUmrah),
+      );
+      final slugs = mockHeroSlides.map((slide) => slide.slug).toSet();
+      expect(slugs, hasLength(mockHeroSlides.length));
+    });
+
+    test('each price is the lowest one behind its button', () {
+      int lowest(Iterable<int?> prices) =>
+          prices.nonNulls.reduce((a, b) => a < b ? a : b);
+      for (final slide in mockHeroSlides) {
+        final expected = switch (slide.link) {
+          CategoryLink(category: HomeCategory.hajjUmrah) => lowest(
+            feed.umrahPackages.map((item) => item.fromPence),
+          ),
+          CategoryLink(category: HomeCategory.flights) => lowest(
+            feed.flights.map((item) => item.returnPence),
+          ),
+          DealLink() =>
+            feed.deals.singleWhere((d) => d.link == slide.link).pricePence,
+          DestinationLink() =>
+            feed.destinations
+                .singleWhere((d) => d.link == slide.link)
+                .fromPence,
+          _ => fail('No price rule for ${slide.link}'),
+        };
+        expect(slide.fromPence, expected, reason: slide.slug);
+      }
+    });
   });
 
   test('links with the same slug but a different kind are not equal', () {

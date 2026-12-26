@@ -5,8 +5,9 @@ import '../../../../core/format/money.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/home_models.dart';
 import 'home_layout.dart';
+import 'home_tappable.dart';
 import 'price_text.dart';
-import 'trip_artwork.dart';
+import 'trip_picture.dart';
 
 /// One line in "Latest deals": a small picture, the trip and what it saves.
 class DealRow extends StatelessWidget {
@@ -35,7 +36,12 @@ class DealRow extends StatelessWidget {
               borderRadius: AppRadius.control,
               child: SizedBox.square(
                 dimension: _thumbnail,
-                child: TripArtwork(scene: deal.scene),
+                child: PressTint(
+                  child: TripPicture(
+                    scene: deal.scene,
+                    imageAsset: deal.imageAsset,
+                  ),
+                ),
               ),
             ),
             const SizedBox(width: AppSpacing.lg),

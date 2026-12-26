@@ -71,6 +71,20 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     setState(() => _isSearching = false);
   }
 
+  void _reset() {
+    _closeSearch();
+    if (!_scroll.hasClients || _scroll.offset == 0) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _scroll.jumpTo(0);
+    } else {
+      _scroll.animateTo(
+        0,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOutCubic,
+      );
+    }
+  }
+
   void _contact() => widget.onOpen(const ContactLink());
 
   /// Pull to refresh. If it fails, the old content stays and a toast says so.
@@ -94,13 +108,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final colors = ShadTheme.of(context).colorScheme;
     final query = ref.watch(homeSearchProvider).trim();
     final motion = homeMotion(context);
+    ref.listen(homeResetProvider, (_, _) => _reset());
     final viewPadding = MediaQuery.paddingOf(context);
 
     return PopScope(
       // The back button closes the search first, then leaves the page.
       canPop: !_isSearching,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _closeSearch();
+        // Another tab may be on top, with its own use for the back button.
+        final isVisible = TickerMode.valuesOf(context).enabled;
+        if (!didPop && isVisible) _closeSearch();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
@@ -137,7 +154,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             alignment: Alignment.bottomCenter,
                             child: _isSearching
                                 ? const SizedBox(width: double.infinity)
-                                : HomeHero(onContact: _contact),
+                                : HomeHero(onOpen: widget.onOpen),
                           ),
                         ),
                         PinnedHeaderSliver(

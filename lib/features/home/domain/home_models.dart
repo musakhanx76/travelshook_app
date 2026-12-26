@@ -1,7 +1,7 @@
 import 'home_link.dart';
 
 /// Which drawn scene stands in for a photo until there are licensed ones.
-enum TripScene { skyline, domes, island, mountains, desert }
+enum TripScene { skyline, domes, island, mountains, desert, flight }
 
 /// One thing on the home page that can be opened.
 sealed class FeaturedItem {
@@ -33,6 +33,7 @@ final class Destination extends FeaturedItem {
     required this.country,
     required this.nights,
     required this.scene,
+    this.imageAsset,
     this.fromPence,
   });
 
@@ -40,6 +41,9 @@ final class Destination extends FeaturedItem {
   final String country;
   final int nights;
   final TripScene scene;
+
+  /// A photo in the app's assets. The drawn [scene] is used while this is null.
+  final String? imageAsset;
 
   /// Lowest price per person, or null when it is not known.
   final int? fromPence;
@@ -85,6 +89,7 @@ final class Deal extends FeaturedItem {
     required this.departureCity,
     required this.nights,
     required this.scene,
+    this.imageAsset,
     this.pricePence,
     this.previousPricePence,
   });
@@ -94,6 +99,10 @@ final class Deal extends FeaturedItem {
   final String departureCity;
   final int nights;
   final TripScene scene;
+
+  /// A photo in the app's assets. The drawn [scene] is used while this is null.
+  final String? imageAsset;
+
   final int? pricePence;
   final int? previousPricePence;
 

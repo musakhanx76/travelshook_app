@@ -4,7 +4,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'core/theme/app_theme.dart';
 import 'features/home/domain/home_link.dart';
-import 'features/home/presentation/home_screen.dart';
+import 'features/shell/presentation/app_shell.dart';
 
 void main() {
   runApp(const ProviderScope(child: TravelShookApp()));
@@ -24,7 +24,7 @@ class TravelShookApp extends StatelessWidget {
       // The Builder gives a context below ShadApp, which is where toasts live.
       home: Builder(
         builder: (context) =>
-            HomeScreen(onOpen: (link) => _openPlaceholder(context, link)),
+            AppShell(onOpen: (link) => _openPlaceholder(context, link)),
       ),
     );
   }

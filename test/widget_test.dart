@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:travelshook_app/features/home/data/mock_home_repository.dart';
 import 'package:travelshook_app/features/home/presentation/home_providers.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/hero_carousel.dart';
 import 'package:travelshook_app/main.dart';
 
 void main() {
@@ -19,7 +20,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Umrah, holidays and flights from the UK'), findsOne);
+    expect(find.byType(HeroCarousel), findsOne);
 
     await tester.tap(find.text('Holidays'));
     await tester.pump(const Duration(milliseconds: 500));

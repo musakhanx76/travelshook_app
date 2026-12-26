@@ -73,6 +73,15 @@ final class DealLink extends HomeLink {
   String get path => '/deals/$slug';
 }
 
+/// The full list of deals. Not a [HomeCategory], because the website's menu has
+/// no entry for it.
+final class AllDealsLink extends HomeLink {
+  const AllDealsLink();
+
+  @override
+  String get path => '/deals';
+}
+
 final class FlightLink extends HomeLink {
   const FlightLink(this.slug);
 

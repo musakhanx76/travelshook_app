@@ -119,8 +119,8 @@ class MockHomeRepository implements HomeRepository {
         previousPricePence: 39900,
       ),
       Deal(
-        slug: 'antalya-half-term-beach-holiday',
-        title: 'Antalya half-term beach holiday',
+        slug: 'antalya-summer-beach-holiday',
+        title: 'Antalya summer beach holiday',
         country: 'Turkey',
         departureCity: 'Manchester',
         nights: 7,

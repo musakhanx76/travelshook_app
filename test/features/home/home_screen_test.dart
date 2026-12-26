@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
@@ -11,6 +12,12 @@ import 'package:travelshook_app/features/home/domain/home_models.dart';
 import 'package:travelshook_app/features/home/domain/home_repository.dart';
 import 'package:travelshook_app/features/home/presentation/home_providers.dart';
 import 'package:travelshook_app/features/home/presentation/home_screen.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/deal_row.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/destination_card.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/flight_row.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/hero_carousel.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/home_search_bar.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/umrah_package_card.dart';
 
 /// Answers each request with the next function in the list, then repeats the
 /// last one.
@@ -39,6 +46,7 @@ Future<List<HomeLink>> _pumpHome(
   Size size = const Size(390, 844),
   double textScale = 1,
   bool settle = true,
+  List<Override> overrides = const [],
 }) async {
   tester.view
     ..physicalSize = size
@@ -50,7 +58,10 @@ Future<List<HomeLink>> _pumpHome(
   final opened = <HomeLink>[];
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [homeRepositoryProvider.overrideWithValue(repository)],
+      overrides: [
+        homeRepositoryProvider.overrideWithValue(repository),
+        ...overrides,
+      ],
       child: ShadApp(
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
@@ -112,13 +123,12 @@ void main() {
   ) async {
     final opened = await _pumpHome(tester, _FakeRepository([_sample]));
 
-    for (final title in [
-      'Istanbul',
-      '7 nights 3 star Umrah package',
-      'Baku winter city break',
-      'Jeddah',
+    for (final card in [
+      find.widgetWithText(DestinationCard, 'Istanbul'),
+      find.widgetWithText(UmrahPackageCard, '7 nights 3 star Umrah package'),
+      find.widgetWithText(DealRow, 'Baku winter city break'),
+      find.widgetWithText(FlightRow, 'Jeddah'),
     ]) {
-      final card = find.text(title).first;
       await _scrollTo(tester, card);
       await tester.tap(card);
     }
@@ -194,6 +204,33 @@ void main() {
     semantics.dispose();
   });
 
+  testWidgets('unapproved legal wording is hidden unless it is switched on', (
+    tester,
+  ) async {
+    await _pumpHome(tester, _FakeRepository([_sample]));
+    await _scrollTo(tester, find.text('Before you book'));
+    expect(find.textContaining('trips and prices are examples'), findsOne);
+    expect(find.textContaining('ATOL'), findsNothing);
+    expect(find.textContaining('FCDO'), findsNothing);
+
+    await tester.pumpWidget(const SizedBox());
+    await _pumpHome(
+      tester,
+      _FakeRepository([_sample]),
+      overrides: [showDraftNoticesProvider.overrideWithValue(true)],
+    );
+    await _scrollTo(tester, find.text('Draft wording, not approved'));
+    expect(find.textContaining('ATOL'), findsOne);
+  });
+
+  testWidgets('the contact button is large enough and typed', (tester) async {
+    final opened = await _pumpHome(tester, _FakeRepository([_sample]));
+    final contact = find.byTooltip('Contact us');
+    expect(tester.getSize(contact).shortestSide, greaterThanOrEqualTo(48));
+    await tester.tap(contact);
+    expect(opened, const [ContactLink()]);
+  });
+
   group('states', () {
     testWidgets('error offers a retry that works', (tester) async {
       final repository = _FakeRepository([_fail, _sample]);
@@ -226,7 +263,7 @@ void main() {
       final repository = _FakeRepository([_sample, _fail]);
       await _pumpHome(tester, repository);
       await tester.fling(
-        find.text('Umrah, holidays and flights from the UK'),
+        find.byType(HomeSearchBar),
         const Offset(0, 400),
         1200,
       );
@@ -250,15 +287,12 @@ void main() {
       expect(find.text('2 results'), findsOne);
       expect(find.text('Umrah packages'), findsNothing);
       expect(find.text('Simple booking process'), findsNothing);
-      expect(
-        find.text('Umrah, holidays and flights from the UK'),
-        findsNothing,
-      );
+      expect(find.byType(HeroCarousel), findsNothing);
 
       await tester.tap(find.byTooltip('Close search'));
       await tester.pumpAndSettle();
       expect(find.text('Umrah packages'), findsOne);
-      expect(find.text('Umrah, holidays and flights from the UK'), findsOne);
+      expect(find.byType(HeroCarousel), findsOne);
       expect(find.byTooltip('Close search'), findsNothing);
     });
 

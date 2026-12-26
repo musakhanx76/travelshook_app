@@ -3,7 +3,7 @@ import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
 import '../../domain/home_models.dart';
-import 'home_layout.dart';
+import 'home_tappable.dart';
 import 'price_text.dart';
 import 'trip_artwork.dart';
 
@@ -39,7 +39,7 @@ class UmrahPackageCard extends StatelessWidget {
           if (showArtwork)
             const AspectRatio(
               aspectRatio: 21 / 9,
-              child: TripArtwork(scene: TripScene.domes),
+              child: PressTint(child: TripArtwork(scene: TripScene.domes)),
             ),
           Padding(
             padding: const EdgeInsets.all(AppSpacing.lg),

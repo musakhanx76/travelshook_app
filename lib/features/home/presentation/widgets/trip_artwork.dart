@@ -7,8 +7,8 @@ import '../../domain/home_models.dart';
 
 /// A flat, drawn scene that stands in for a photo.
 ///
-/// Nothing is downloaded and there is no photo licence to manage. When the
-/// company supplies photos, only this widget needs to change.
+/// Nothing is decoded or downloaded, and there is no photo licence to manage.
+/// Cards use `TripPicture`, which shows a photo instead when there is one.
 class TripArtwork extends StatelessWidget {
   const TripArtwork({super.key, required this.scene, this.onHero = false});
 
@@ -46,10 +46,12 @@ class _ScenePainter extends CustomPainter {
     switch (scene) {
       case TripScene.skyline:
         _skyline(canvas, size);
+      case TripScene.flight:
+        _flight(canvas, size);
       case TripScene.domes:
         onHero ? _heroDomes(canvas, size) : _domes(canvas, size);
       case TripScene.island:
-        _island(canvas, size);
+        onHero ? _heroIsland(canvas, size) : _island(canvas, size);
       case TripScene.mountains:
         _mountains(canvas, size);
       case TripScene.desert:
@@ -68,7 +70,8 @@ class _ScenePainter extends CustomPainter {
     final h = size.height;
     _sky(canvas, size, ArtworkColors.night);
     canvas.drawCircle(
-      Offset(w * 0.27, h * 0.62),
+      // On the hero the sun moves right, away from the price and button.
+      Offset(w * (onHero ? 0.8 : 0.27), h * 0.62),
       h * 0.24,
       _fill(ArtworkColors.sun),
     );
@@ -268,15 +271,117 @@ class _ScenePainter extends CustomPainter {
         _fill(ArtworkColors.sand),
       );
 
-    // Palm: a curved trunk, then leaves fanning out from its top.
-    final foot = Offset(w * 0.66, h * 0.76);
-    final crown = Offset(w * 0.66 + h * 0.1, h * 0.27);
+    _palm(
+      canvas,
+      foot: Offset(w * 0.66, h * 0.76),
+      unit: h,
+      trunk: ArtworkColors.clay,
+    );
+  }
+
+  /// Sunset behind a palm, wide enough to fill the hero.
+  void _heroIsland(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    canvas
+      ..drawCircle(
+        Offset(w * 0.72, h * 0.6),
+        h * 0.46,
+        _fill(ArtworkColors.sun),
+      )
+      ..drawRect(
+        Rect.fromLTRB(0, h * 0.72, w, h),
+        _fill(ArtworkColors.nightRaised),
+      )
+      ..drawRect(
+        Rect.fromLTRB(0, h * 0.86, w, h),
+        _fill(ArtworkColors.deepBlue),
+      )
+      ..drawOval(
+        Rect.fromCenter(
+          center: Offset(w * 0.72, h),
+          width: h * 1.1,
+          height: h * 0.4,
+        ),
+        _fill(ArtworkColors.sand),
+      );
+    _palm(
+      canvas,
+      foot: Offset(w * 0.69, h * 0.86),
+      unit: h,
+      trunk: ArtworkColors.night,
+    );
+  }
+
+  /// A plane climbing past the sun, with its trail behind it.
+  void _flight(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    if (!onHero) _sky(canvas, size, ArtworkColors.haze);
+    final sun = Offset(w * 0.72, h * 0.62);
+    canvas
+      ..drawCircle(sun, h * 0.36, _fill(ArtworkColors.sun))
+      ..drawOval(
+        Rect.fromCenter(
+          center: Offset(w * 0.5, h * 1.5),
+          width: w * 1.7,
+          height: h * 1.44,
+        ),
+        _fill(ArtworkColors.deepBlue),
+      )
+      ..drawLine(
+        sun + Offset(-h * 0.62, h * 0.18),
+        sun + Offset(-h * 0.2, h * 0.02),
+        Paint()
+          ..color = ArtworkColors.haze
+          ..strokeWidth = h * 0.02
+          ..strokeCap = StrokeCap.round,
+      )
+      ..save()
+      ..translate(sun.dx + h * 0.05, sun.dy - h * 0.08)
+      ..rotate(-0.36);
+    // Seen from the side, nose to the right.
+    final body = Path()
+      ..moveTo(-h * 0.3, -h * 0.03)
+      ..lineTo(h * 0.2, -h * 0.045)
+      ..quadraticBezierTo(h * 0.33, -h * 0.03, h * 0.34, h * 0.015)
+      ..quadraticBezierTo(h * 0.3, h * 0.045, h * 0.2, h * 0.045)
+      ..lineTo(-h * 0.22, h * 0.035)
+      ..close();
+    final tail = Path()
+      ..moveTo(-h * 0.3, -h * 0.02)
+      ..lineTo(-h * 0.35, -h * 0.17)
+      ..lineTo(-h * 0.27, -h * 0.17)
+      ..lineTo(-h * 0.17, -h * 0.03)
+      ..close();
+    final wing = Path()
+      ..moveTo(h * 0.09, h * 0.005)
+      ..lineTo(-h * 0.12, h * 0.21)
+      ..lineTo(-h * 0.19, h * 0.21)
+      ..lineTo(-h * 0.06, h * 0.005)
+      ..close();
+    canvas
+      ..drawPath(tail, _fill(ArtworkColors.haze))
+      ..drawPath(body, _fill(ArtworkColors.snow))
+      ..drawPath(wing, _fill(ArtworkColors.haze))
+      ..restore();
+  }
+
+  /// A curved trunk, then leaves fanning out from its top.
+  static void _palm(
+    Canvas canvas, {
+    required Offset foot,
+    required double unit,
+    required Color trunk,
+  }) {
+    final h = unit;
+    final crown = foot + Offset(h * 0.1, -h * 0.49);
     canvas.drawPath(
       Path()
         ..moveTo(foot.dx, foot.dy)
-        ..quadraticBezierTo(foot.dx, h * 0.48, crown.dx, crown.dy),
+        ..quadraticBezierTo(foot.dx, foot.dy - h * 0.28, crown.dx, crown.dy),
       Paint()
-        ..color = ArtworkColors.clay
+        ..color = trunk
         ..style = PaintingStyle.stroke
         ..strokeWidth = h * 0.032
         ..strokeCap = StrokeCap.round,
