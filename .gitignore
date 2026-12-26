@@ -1,0 +1,62 @@
+# Settings and secrets
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+key.properties
+service-account*.json
+google-services.json
+GoogleService-Info.plist
+*.pem
+*.pfx
+
+# Company details. This repository is public
+/private/
+*.bundle
+
+# Customer data must never be here, but in case an export lands in the folder
+*.csv
+*.xlsx
+*.bson
+/dumps/
+
+# Flutter, Dart and Pub (pubspec.lock is committed on purpose)
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+.widget_preview/
+app.*.symbols
+app.*.map.json
+
+# Android build output
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# macOS and iOS
+.DS_Store
+.build/
+.swiftpm/
+
+# Editors. .vscode/ is not ignored, so launch settings can be shared
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Windows and general
+Thumbs.db
+desktop.ini
+*.log
+*.swp
+.history
+migrate_working_dir/

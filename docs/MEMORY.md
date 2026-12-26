@@ -1,0 +1,57 @@
+# Memory
+
+**Current state of the project.** Update it at the end of every task. Permanent decisions go in [DECISIONS.md](DECISIONS.md).
+
+_Last updated: 24 Dec 2026_
+
+## Status
+
+| | |
+|---|---|
+| Phase | Setup. Flutter scaffold exists, no features yet |
+| Current task | **TASK-001**: first push to the public repository, then the rest of **TASK-002** |
+| Blocked | Live API work (TASK-011), until the API contract is agreed |
+
+## Tech stack and environment
+
+| Area | Choice |
+|---|---|
+| Mobile framework | Flutter (Dart). Development machine has Dart 3.13.7, which is Flutter 3.47.8 or 3.47.9 |
+| State management | Riverpod (`flutter_riverpod` 3.5.0), for prototype and production |
+| Networking | Dio 5.11.1, behind repositories and normalizers. No API calls inside widgets |
+| Interface | `shadcn_ui` 0.61.2 and `lucide_icons_flutter` 4.0.5, with `material_ui` 1.14.0 for layout (ADR-010) |
+| Local storage | Secure token storage (`flutter_secure_storage` 11.2.0) plus minimal cache. **No separate backend database** |
+| Backend and source of truth | Existing CRM API, HTTPS only |
+| Development machine | Windows, Command Prompt, VS Code, Git and GitHub, Android Emulator |
+| Prototype strategy | Mock-first behind Riverpod-injected repository interfaces |
+
+## Boundaries
+
+- The website and admin are a separate repository. Do not reference, assume access to, or modify it.
+- Bookings are read-only in v1. Enquiries are the only thing the app submits, apart from login and reference lookup (ADR-009).
+- Fake or masked data only.
+- This repository is public. Company details go in `private/`, which Git ignores (ADR-012).
+
+## Completed
+
+- 24 Dec 2026: product definition, research, architecture, starter docs and rules drafted.
+- 24 Dec 2026: local repository created with docs, rules, `CLAUDE.md` and the Flutter scaffold.
+- 24 Dec 2026: five main packages and `material_ui` added, with the import changed. `flutter analyze` and `flutter test` are clean.
+
+## Known issues
+
+| Issue | Status |
+|---|---|
+| A missing price must not show as £0.00 | The app shows "Price to be confirmed" |
+| App ID is still the placeholder `com.example.travelshook_app` | Deliberate. Decided in TASK-012 (ADR-011) |
+| Not decided: is sign-up in v1, and does the dashboard show payments? | `CLAUDE.md` branch examples mention both. The PRD leaves them out |
+
+Backend questions and issues are in `private/BACKEND.md`.
+
+## Open expectations
+
+A1 to A9 in [ARCHITECTURE.md section 9](ARCHITECTURE.md#9-what-the-app-expects-from-the-api).
+
+## Next step
+
+Finish the first push, send the first six contract questions, then complete TASK-002.
