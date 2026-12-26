@@ -38,6 +38,7 @@ _Last updated: 26 Dec 2026_
 - 24 Dec 2026: local repository created with docs, rules, `CLAUDE.md` and the Flutter scaffold.
 - 24 Dec 2026: five main packages and `material_ui` added, with the import changed. `flutter analyze` and `flutter test` are clean.
 - 26 Dec 2026: Home landing page on mock data, with the theme and fonts it needs. Taps report a typed `HomeLink` and show a placeholder message.
+- 26 Dec 2026: bottom bar with placeholder tabs, hero carousel and press feedback added to Home. Unapproved legal wording is hidden by default.
 
 ## Known issues
 

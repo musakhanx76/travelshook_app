@@ -49,7 +49,7 @@ If you know Django: the widget is the template, the provider is the view, the re
 
 ## 3. Planned `lib/` layout
 
-`core/theme`, `core/format` and `features/home` exist. Later tasks create the rest.
+`core/theme`, `core/format`, `features/home` and `features/shell` exist. Later tasks create the rest.
 
 ```
 lib/
@@ -63,6 +63,7 @@ lib/
 │   ├── storage/              token store
 │   └── widgets/              shared loading, empty and error views
 └── features/
+    ├── shell/                presentation/                   (bottom bar and tabs)
     ├── home/                 data/  domain/  presentation/   (landing page)
     ├── auth/                 data/  domain/  presentation/
     ├── bookings/             data/  domain/  presentation/   (list, detail, lookup, merge)

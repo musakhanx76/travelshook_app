@@ -63,7 +63,7 @@ Define these once in a single theme file, as a light and a dark `ShadThemeData`.
 
 | Token | Size / line height | Weight | Use |
 |---|---|---|---|
-| `display` | 32 / 38 | 600 | Hero headline on Home only |
+| `display` | 32 / 38 | 600 | Hero slide titles on Home only |
 | `title.large` | 24 / 32 | 600 | Screen title, section headings on Home |
 | `title.medium` | 18 / 26 | 600 | Card title, section heading |
 | `body` | 16 / 24 | 400 | Default |
@@ -123,7 +123,7 @@ The job: show what TravelShook sells, and make it easy to open a trip or contact
 
 | Order | Section | Notes |
 |---|---|---|
-| 1 | Hero | Name, contact button, one headline, drawn scene. No photo until licensed ones are supplied |
+| 1 | Hero | Name, contact button and the carousel below. No photos until licensed ones are supplied |
 | 2 | Search | Filters the page as you type. Stays at the top while scrolling |
 | 3 | Menu | Flights, Holidays, Hajj & Umrah, City breaks, Top destinations |
 | 4 | Popular destinations | Picture cards that scroll sideways |
@@ -131,7 +131,7 @@ The job: show what TravelShook sells, and make it easy to open a trip or contact
 | 6 | Latest deals | Rows with a small picture. The saving is worked out from the two prices |
 | 7 | Flights from the UK | Text rows |
 | 8 | Simple booking process | The website's five steps, then the page's one orange button |
-| 9 | Before you book | Price basis, ATOL question, FCDO advice. `[CONFIRM]` the wording with the company |
+| 9 | Before you book | Says that trips and prices are examples. The price basis, ATOL and FCDO notes are drafts: hidden unless the app starts with `--dart-define=HOME_DRAFT_NOTICES=true`, and `[CONFIRM]` with the company first |
 
 | State | Shows | Action |
 |---|---|---|
@@ -142,7 +142,21 @@ The job: show what TravelShook sells, and make it easy to open a trip or contact
 | Refresh failed | Old trips stay, with a "Couldn't refresh" message | Pull again |
 | No search match | "No trips match “...”" | Clear search |
 
-**Motion.** Two changes, 200 ms each: loading fades into content, and the hero folds away when search opens. Both are instant when the phone is set to reduce motion. Nothing loops.
+**Carousel.** Four slides, Umrah first, then World travel, Summer vacations and City breaks. Each has a title, one line, short facts, a price and one button.
+
+- Moves on every 6 seconds. Waits while touched, scrolled off screen, on a hidden tab, in the background, or paused with the button.
+- Never moves by itself with reduced motion or a screen reader. The arrows then jump straight to the next slide.
+- At large text sizes the drawn scene is left out, so the words have the full width.
+
+**Press feedback.** Pressing a card fades a dark tint and an arrow over its picture. No shadows, blur or `Opacity` layers.
+
+**Photos.** `TripPicture` decodes a photo at the size it is shown and keeps the drawn scene until it is ready. No photos are used yet.
+
+**Motion.** Loading fades into content, the hero folds away when search opens, and press feedback fades: 200 ms each. Slides and scrolling to the top take 400 ms. All are instant when the phone is set to reduce motion. The carousel is the only thing that moves without being asked.
+
+### Bottom bar
+
+Home, Flights, Hajj & Umrah and Deals. Links on Home that match a tab switch to it. Tapping Home again closes search and goes to the top. The back button returns to Home before leaving the app. Tabs without a page yet say so and offer a way back.
 
 ## 7. Screen states
 
