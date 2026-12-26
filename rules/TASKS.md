@@ -111,7 +111,7 @@ Numbered 014 because it was added later. It comes before the other screens.
 - [ ] Company approves the price, ATOL and FCDO notes, then the draft switch is removed
 - [x] Widget tests for every state, search, links, large text and tap targets
 - [ ] Checked on the Android emulator
-- [ ] Person has reviewed it
+- [x] Person has reviewed it
 
 ## TASK-004: Booking model, interface and mock data
 

@@ -9,7 +9,7 @@ _Last updated: 26 Dec 2026_
 | | |
 |---|---|
 | Phase | First screen. The Home landing page works on mock data |
-| Current task | **TASK-014**: Home landing page, waiting for review. No other screen starts before that |
+| Current task | **TASK-014**: Home landing page, reviewed by the person. Not yet confirmed on the Android emulator |
 | Blocked | Live API work (TASK-011), until the API contract is agreed |
 
 ## Tech stack and environment
@@ -62,4 +62,4 @@ A1 to A9 in [ARCHITECTURE.md section 9](ARCHITECTURE.md#9-what-the-app-expects-f
 
 ## Next step
 
-Review Home, then choose the next screen. Still open from setup: send the first six contract questions and complete TASK-002.
+Merge Home into `main`, then choose the next screen. Still open from setup: send the first six contract questions and complete TASK-002.
