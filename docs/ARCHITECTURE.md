@@ -49,18 +49,21 @@ If you know Django: the widget is the template, the provider is the view, the re
 
 ## 3. Planned `lib/` layout
 
-Nothing here exists yet. TASK-002 onwards creates it.
+`core/theme`, `core/format` and `features/home` exist. Later tasks create the rest.
 
 ```
 lib/
 ├── main.dart                 start-up and ProviderScope
-├── app/                      router, theme
 ├── core/
+│   ├── theme/                colours, text styles, spacing
+│   ├── router/               routes and login redirects
+│   ├── format/               money, dates
 │   ├── config/               reads build-time settings
 │   ├── network/              Dio provider, auth interceptor, AppFailure
 │   ├── storage/              token store
 │   └── widgets/              shared loading, empty and error views
 └── features/
+    ├── home/                 data/  domain/  presentation/   (landing page)
     ├── auth/                 data/  domain/  presentation/
     ├── bookings/             data/  domain/  presentation/   (list, detail, lookup, merge)
     ├── enquiry/              data/  domain/  presentation/   (form and sending)

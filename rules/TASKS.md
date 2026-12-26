@@ -27,7 +27,8 @@ Only one task is in progress at a time. If a task grows, split it.
 |---|---|---|---|---|
 | **001** | Repository, docs and rules | `main` | | **In progress** |
 | 002 | Flutter project and tooling | `chore/flutter-tooling` | 001 | Started |
-| 003 | Theme and shared screen states | `feat/design-system` | 002 | Ready |
+| 003 | Theme and shared screen states | `feat/design-system` | 002 | Started |
+| 014 | Home landing page, on mocks | `feat/home-landing` | 002 | **In progress** |
 | 004 | Booking model, interface and mock data | `feat/bookings-domain` | 002 | Ready |
 | 005 | Normalizers | `feat/bookings-normalizer` | 004 | Ready |
 | 006 | Session, login and unverified screens, on mocks | `feat/auth-login` | 003 | Ready |
@@ -93,9 +94,20 @@ flutter test
 
 ## TASK-003: Theme and shared screen states
 
-- [ ] DESIGN tokens are in one theme file, as a light and a dark `ShadThemeData`, with `ShadApp` at the root
+- [x] DESIGN tokens are in one theme file, as a light and a dark `ShadThemeData`, with `ShadApp` at the root
 - [ ] Shared loading, empty, error and offline views, with widget tests
 - [ ] Nothing breaks at 200% text size
+
+## TASK-014: Home landing page
+
+Numbered 014 because it was added later. It comes before the other screens.
+
+- [x] Sections, states and motion as in DESIGN section 6
+- [x] Mock content behind `HomeRepository`, each item with a `slug`
+- [x] Taps report a `HomeLink`. No detail pages, login or live API
+- [x] Widget tests for every state, search, links, large text and tap targets
+- [ ] Checked on the Android emulator
+- [ ] Person has reviewed it
 
 ## TASK-004: Booking model, interface and mock data
 

@@ -63,11 +63,14 @@ Define these once in a single theme file, as a light and a dark `ShadThemeData`.
 
 | Token | Size / line height | Weight | Use |
 |---|---|---|---|
-| `title.large` | 24 / 32 | 600 | Screen title |
+| `display` | 32 / 38 | 600 | Hero headline on Home only |
+| `title.large` | 24 / 32 | 600 | Screen title, section headings on Home |
 | `title.medium` | 18 / 26 | 600 | Card title, section heading |
 | `body` | 16 / 24 | 400 | Default |
 | `body.small` | 14 / 20 | 400 | Supporting details |
 | `label` | 14 / 20 | 600 | Buttons, status |
+
+Titles use Jost and everything else uses Plus Jakarta Sans. Both are bundled in `assets/fonts` with their licences. The mapping to `ShadTextTheme` is in `lib/core/theme/app_theme.dart`.
 
 Nothing is smaller than 14. Layouts must still work with the phone's text size at 200%.
 
@@ -114,6 +117,33 @@ Three forms in v1: **Umrah**, **Holiday** and **Flight**. The customer picks one
 - One column on a phone, with the right keyboard for each field (email, phone, number).
 - Never show "Enquiry submitted" as a booking or as confirmed. It only means the team has been emailed.
 
+### Home landing page
+
+The job: show what TravelShook sells, and make it easy to open a trip or contact the team. It follows the website's order and menu names.
+
+| Order | Section | Notes |
+|---|---|---|
+| 1 | Hero | Name, contact button, one headline, drawn scene. No photo until licensed ones are supplied |
+| 2 | Search | Filters the page as you type. Stays at the top while scrolling |
+| 3 | Menu | Flights, Holidays, Hajj & Umrah, City breaks, Top destinations |
+| 4 | Popular destinations | Picture cards that scroll sideways |
+| 5 | Umrah packages | Outlined cards with the Makkah and Madinah nights side by side. Only the first has a picture |
+| 6 | Latest deals | Rows with a small picture. The saving is worked out from the two prices |
+| 7 | Flights from the UK | Text rows |
+| 8 | Simple booking process | The website's five steps, then the page's one orange button |
+| 9 | Before you book | Price basis, ATOL question, FCDO advice. `[CONFIRM]` the wording with the company |
+
+| State | Shows | Action |
+|---|---|---|
+| Loading | Still grey shapes in the final layout. Hero, search and menu already work | None |
+| Empty | "No trips to show right now" | Contact us |
+| Error | "We couldn't load our trips" | Try again |
+| Offline | "You're offline" | Try again |
+| Refresh failed | Old trips stay, with a "Couldn't refresh" message | Pull again |
+| No search match | "No trips match “...”" | Clear search |
+
+**Motion.** Two changes, 200 ms each: loading fades into content, and the hero folds away when search opens. Both are instant when the phone is set to reduce motion. Nothing loops.
+
 ## 7. Screen states
 
 Every data screen must have all of these before its task is complete.
@@ -134,5 +164,5 @@ Every data screen must have all of these before its task is complete.
 
 - Say what happened and what to do next. No codes, no "Oops".
 - Use "booking reference" on screen, not `refNumber`.
-- UK spelling, dates as "10 Feb 2027", prices as "£1,250.00".
+- UK spelling, dates as "10 Feb 2027", prices as "£1,250.00". On cards that advertise a price, leave out the pence when they are zero: "From £389 pp".
 - A failed lookup always reads: "We couldn't find a booking with those details." It never hints that the booking exists but belongs to someone else.

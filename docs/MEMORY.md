@@ -2,14 +2,14 @@
 
 **Current state of the project.** Update it at the end of every task. Permanent decisions go in [DECISIONS.md](DECISIONS.md).
 
-_Last updated: 24 Dec 2026_
+_Last updated: 26 Dec 2026_
 
 ## Status
 
 | | |
 |---|---|
-| Phase | Setup. Flutter scaffold exists, no features yet |
-| Current task | **TASK-001**: first push to the public repository, then the rest of **TASK-002** |
+| Phase | First screen. The Home landing page works on mock data |
+| Current task | **TASK-014**: Home landing page, waiting for review. No other screen starts before that |
 | Blocked | Live API work (TASK-011), until the API contract is agreed |
 
 ## Tech stack and environment
@@ -37,6 +37,7 @@ _Last updated: 24 Dec 2026_
 - 24 Dec 2026: product definition, research, architecture, starter docs and rules drafted.
 - 24 Dec 2026: local repository created with docs, rules, `CLAUDE.md` and the Flutter scaffold.
 - 24 Dec 2026: five main packages and `material_ui` added, with the import changed. `flutter analyze` and `flutter test` are clean.
+- 26 Dec 2026: Home landing page on mock data, with the theme and fonts it needs. Taps report a typed `HomeLink` and show a placeholder message.
 
 ## Known issues
 
@@ -54,4 +55,4 @@ A1 to A9 in [ARCHITECTURE.md section 9](ARCHITECTURE.md#9-what-the-app-expects-f
 
 ## Next step
 
-Finish the first push, send the first six contract questions, then complete TASK-002.
+Review Home, then choose the next screen. Still open from setup: send the first six contract questions and complete TASK-002.
