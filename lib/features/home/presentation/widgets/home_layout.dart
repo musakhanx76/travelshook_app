@@ -11,7 +11,12 @@ const double _maxContentWidth = 640;
 /// Space left and right of the content for the current screen width.
 double homeGutter(BuildContext context) {
   final width = MediaQuery.sizeOf(context).width;
-  return math.max(AppSpacing.lg, (width - _maxContentWidth) / 2);
+  // On its side, a phone can have a camera cut-out at the left or right.
+  final insets = MediaQuery.paddingOf(context);
+  return math.max(
+    AppSpacing.lg + math.max(insets.left, insets.right),
+    (width - _maxContentWidth) / 2,
+  );
 }
 
 /// Whether text is enlarged so much that side-by-side content should stack.

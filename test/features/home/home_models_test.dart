@@ -42,6 +42,15 @@ void main() {
 
   group('hero slides', () {
     test('Umrah comes first, and every slug is unique', () {
+      expect(
+        [for (final slide in mockHeroSlides) slide.slug],
+        [
+          'smart-umrah-journey',
+          'summer-holidays',
+          'world-travel',
+          'city-breaks',
+        ],
+      );
       expect(mockHeroSlides.first.scene, TripScene.domes);
       expect(
         mockHeroSlides.first.link,

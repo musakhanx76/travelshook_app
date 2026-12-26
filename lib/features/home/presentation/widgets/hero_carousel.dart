@@ -13,7 +13,7 @@ import 'home_layout.dart';
 /// Slides that move on by themselves every few seconds.
 ///
 /// It waits while a finger is on it, while it is scrolled off screen, while its
-/// tab is hidden, while the app is in the background, and after the pause
+/// tab is hidden, while a sheet or menu covers it, while the app is in the background, and after the pause
 /// button is pressed. It never moves by itself when the phone is set to reduce
 /// motion or a screen reader is on.
 class HeroCarousel extends StatefulWidget {
@@ -45,7 +45,7 @@ class _HeroCarouselState extends State<HeroCarousel> {
   bool _onScreen = true;
   bool _inForeground = true;
   bool _canAutoPlay = true;
-  bool _tabVisible = true;
+  bool _uncovered = true;
 
   int get _count => widget.slides.length;
 
@@ -68,7 +68,9 @@ class _HeroCarouselState extends State<HeroCarousel> {
         _count > 1 &&
         !MediaQuery.disableAnimationsOf(context) &&
         !MediaQuery.accessibleNavigationOf(context);
-    _tabVisible = TickerMode.valuesOf(context).enabled;
+    _uncovered =
+        TickerMode.valuesOf(context).enabled &&
+        (ModalRoute.isCurrentOf(context) ?? true);
 
     final scroll = Scrollable.maybeOf(context)?.position;
     if (scroll != _scroll) {
@@ -95,7 +97,7 @@ class _HeroCarouselState extends State<HeroCarousel> {
     _timer = null;
     final canRun =
         _canAutoPlay &&
-        _tabVisible &&
+        _uncovered &&
         _onScreen &&
         _inForeground &&
         !_touching &&

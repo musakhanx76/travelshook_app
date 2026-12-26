@@ -91,6 +91,28 @@ final class FlightLink extends HomeLink {
   String get path => '/flights/$slug';
 }
 
+/// Opens the package builder.
+final class CustomisePackageLink extends HomeLink {
+  const CustomisePackageLink();
+
+  @override
+  String get path => '/customise-package';
+}
+
+final class SignInLink extends HomeLink {
+  const SignInLink();
+
+  @override
+  String get path => '/sign-in';
+}
+
+final class DashboardLink extends HomeLink {
+  const DashboardLink();
+
+  @override
+  String get path => '/dashboard';
+}
+
 final class ContactLink extends HomeLink {
   const ContactLink();
 

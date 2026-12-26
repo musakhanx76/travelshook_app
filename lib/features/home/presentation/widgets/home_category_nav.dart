@@ -6,7 +6,7 @@ import '../../domain/home_link.dart';
 import 'home_layout.dart';
 import 'home_tappable.dart';
 
-/// The website's main menu as a row of buttons that scrolls sideways.
+/// The website's main menu. It wraps onto more lines, so nothing is cut off.
 class HomeCategoryNav extends StatelessWidget {
   const HomeCategoryNav({super.key, required this.onSelected});
 
@@ -23,14 +23,14 @@ class HomeCategoryNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+    return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: homeGutter(context),
         vertical: AppSpacing.lg,
       ),
-      child: Row(
+      child: Wrap(
         spacing: AppSpacing.sm,
+        runSpacing: AppSpacing.sm,
         children: [
           for (final category in HomeCategory.values)
             HomeTappable(
@@ -45,9 +45,10 @@ class HomeCategoryNav extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
+                    horizontal: AppSpacing.sm,
                   ),
                   child: Row(
+                    mainAxisSize: MainAxisSize.min,
                     spacing: AppSpacing.sm,
                     children: [
                       Icon(
@@ -55,7 +56,12 @@ class HomeCategoryNav extends StatelessWidget {
                         size: 20,
                         color: theme.colorScheme.link,
                       ),
-                      Text(category.label, style: theme.textTheme.small),
+                      Flexible(
+                        child: Text(
+                          category.label,
+                          style: theme.textTheme.small,
+                        ),
+                      ),
                     ],
                   ),
                 ),

@@ -105,7 +105,9 @@ Numbered 014 because it was added later. It comes before the other screens.
 - [x] Sections, states and motion as in DESIGN section 6
 - [x] Mock content behind `HomeRepository`, each item with a `slug`
 - [x] Taps report a `HomeLink`. No detail pages, login or live API
-- [x] Bottom bar with placeholder tabs, and the hero carousel
+- [x] Bottom bar with placeholder tabs, the menu, and the hero carousel
+- [x] Package builder with an itemised total. "Send inquiry" hands over a draft and sends nothing
+- [ ] Company confirms transport names and how each price is charged
 - [ ] Company approves the price, ATOL and FCDO notes, then the draft switch is removed
 - [x] Widget tests for every state, search, links, large text and tap targets
 - [ ] Checked on the Android emulator

@@ -8,6 +8,7 @@ import '../domain/home_link.dart';
 import '../domain/home_models.dart';
 import '../domain/home_repository.dart';
 import 'home_providers.dart';
+import 'widgets/customise_package_card.dart';
 import 'widgets/home_category_nav.dart';
 import 'widgets/home_feed_view.dart';
 import 'widgets/home_footer.dart';
@@ -20,9 +21,10 @@ import 'widgets/home_states.dart';
 ///
 /// It never navigates by itself. Every tap goes to [onOpen] as a [HomeLink].
 class HomeScreen extends ConsumerStatefulWidget {
-  const HomeScreen({super.key, required this.onOpen});
+  const HomeScreen({super.key, required this.onOpen, this.onMenu});
 
   final ValueChanged<HomeLink> onOpen;
+  final VoidCallback? onMenu;
 
   @override
   ConsumerState<HomeScreen> createState() => _HomeScreenState();
@@ -154,7 +156,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             alignment: Alignment.bottomCenter,
                             child: _isSearching
                                 ? const SizedBox(width: double.infinity)
-                                : HomeHero(onOpen: widget.onOpen),
+                                : HomeHero(
+                                    onOpen: widget.onOpen,
+                                    onMenu: widget.onMenu,
+                                  ),
                           ),
                         ),
                         PinnedHeaderSliver(
@@ -171,6 +176,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             child: HomeCategoryNav(
                               onSelected: (category) =>
                                   widget.onOpen(CategoryLink(category)),
+                            ),
+                          ),
+                        if (query.isEmpty)
+                          SliverToBoxAdapter(
+                            child: CustomisePackageCard(
+                              onTap: () =>
+                                  widget.onOpen(const CustomisePackageLink()),
                             ),
                           ),
                         SliverToBoxAdapter(

@@ -8,7 +8,7 @@ enum ShellTab {
   home('Home', LucideIcons.house),
   flights('Flights', LucideIcons.plane),
   hajjUmrah('Hajj & Umrah', LucideIcons.moonStar),
-  deals('Deals', LucideIcons.tag);
+  bookings('Bookings', LucideIcons.ticket);
 
   const ShellTab(this.label, this.icon);
 
@@ -19,7 +19,6 @@ enum ShellTab {
   static ShellTab? forLink(HomeLink link) => switch (link) {
     CategoryLink(category: HomeCategory.flights) => flights,
     CategoryLink(category: HomeCategory.hajjUmrah) => hajjUmrah,
-    AllDealsLink() => deals,
     _ => null,
   };
 }

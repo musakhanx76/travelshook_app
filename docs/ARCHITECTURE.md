@@ -63,8 +63,8 @@ lib/
 │   ├── storage/              token store
 │   └── widgets/              shared loading, empty and error views
 └── features/
-    ├── shell/                presentation/                   (bottom bar and tabs)
-    ├── home/                 data/  domain/  presentation/   (landing page)
+    ├── shell/                presentation/                   (bottom bar, tabs, menu)
+    ├── home/                 data/  domain/  presentation/   (landing page, package builder)
     ├── auth/                 data/  domain/  presentation/
     ├── bookings/             data/  domain/  presentation/   (list, detail, lookup, merge)
     ├── enquiry/              data/  domain/  presentation/   (form and sending)

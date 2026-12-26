@@ -10,9 +10,12 @@ import 'home_layout.dart';
 
 /// The panel at the top: the name, a contact button and the carousel.
 class HomeHero extends ConsumerWidget {
-  const HomeHero({super.key, required this.onOpen});
+  const HomeHero({super.key, required this.onOpen, this.onMenu});
 
   final ValueChanged<HomeLink> onOpen;
+
+  /// Opens the menu. The button is left out when this is null.
+  final VoidCallback? onMenu;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,6 +31,21 @@ class HomeHero extends ConsumerWidget {
           HomeGutter(
             child: Row(
               children: [
+                if (onMenu != null) ...[
+                  IconButton(
+                    tooltip: 'Open menu',
+                    onPressed: onMenu,
+                    color: onHero,
+                    // Lines the icon up with the text below it.
+                    padding: EdgeInsets.zero,
+                    alignment: Alignment.centerLeft,
+                    constraints: const BoxConstraints.tightFor(
+                      width: AppSpacing.tapTarget,
+                      height: AppSpacing.tapTarget,
+                    ),
+                    icon: const Icon(LucideIcons.menu, size: 24),
+                  ),
+                ],
                 Expanded(
                   // Shrinks to fit, so large text never splits the name.
                   child: FittedBox(

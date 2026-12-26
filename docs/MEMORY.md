@@ -39,6 +39,7 @@ _Last updated: 26 Dec 2026_
 - 24 Dec 2026: five main packages and `material_ui` added, with the import changed. `flutter analyze` and `flutter test` are clean.
 - 26 Dec 2026: Home landing page on mock data, with the theme and fonts it needs. Taps report a typed `HomeLink` and show a placeholder message.
 - 26 Dec 2026: bottom bar with placeholder tabs, hero carousel and press feedback added to Home. Unapproved legal wording is hidden by default.
+- 26 Dec 2026: Bookings replaces Deals in the bottom bar, and Deals moves to a new menu. Package builder added, with an itemised total. It hands over a `PackageInquiryDraft` and sends nothing.
 
 ## Known issues
 
@@ -53,6 +54,11 @@ Backend questions and issues are in `private/BACKEND.md`.
 ## Open expectations
 
 A1 to A9 in [ARCHITECTURE.md section 9](ARCHITECTURE.md#9-what-the-app-expects-from-the-api).
+
+## To confirm with the company
+
+- Transport and extra names in the package builder (`mock_package_catalogue.dart`), and which prices are per person, per room or per booking.
+- How the builder fits with the three enquiry forms in ARCHITECTURE section 11. It is not one of them yet.
 
 ## Next step
 

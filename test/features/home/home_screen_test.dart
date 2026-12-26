@@ -16,6 +16,7 @@ import 'package:travelshook_app/features/home/presentation/widgets/deal_row.dart
 import 'package:travelshook_app/features/home/presentation/widgets/destination_card.dart';
 import 'package:travelshook_app/features/home/presentation/widgets/flight_row.dart';
 import 'package:travelshook_app/features/home/presentation/widgets/hero_carousel.dart';
+import 'package:travelshook_app/features/home/presentation/widgets/home_category_nav.dart';
 import 'package:travelshook_app/features/home/presentation/widgets/home_search_bar.dart';
 import 'package:travelshook_app/features/home/presentation/widgets/umrah_package_card.dart';
 
@@ -231,6 +232,26 @@ void main() {
     expect(opened, const [ContactLink()]);
   });
 
+  testWidgets('the menu buttons wrap, so none is cut off at 320 wide', (
+    tester,
+  ) async {
+    await _pumpHome(
+      tester,
+      _FakeRepository([_sample]),
+      size: const Size(320, 1400),
+    );
+    for (final category in HomeCategory.values) {
+      final button = tester.getRect(
+        find.descendant(
+          of: find.byType(HomeCategoryNav),
+          matching: find.text(category.label),
+        ),
+      );
+      expect(button.left, greaterThanOrEqualTo(16), reason: category.label);
+      expect(button.right, lessThanOrEqualTo(304), reason: category.label);
+    }
+  });
+
   group('states', () {
     testWidgets('error offers a retry that works', (tester) async {
       final repository = _FakeRepository([_fail, _sample]);
@@ -335,6 +356,22 @@ void main() {
         await _scrollTo(tester, find.text('Before you book'));
       });
     }
+
+    testWidgets('content on a phone on its side, clear of the cut-out', (
+      tester,
+    ) async {
+      tester.view.padding = const FakeViewPadding(left: 44);
+      await _pumpHome(
+        tester,
+        _FakeRepository([_sample]),
+        size: const Size(844, 390),
+      );
+      await _scrollTo(tester, find.text('Before you book'));
+      expect(
+        tester.getTopLeft(find.text('Before you book')).dx,
+        greaterThanOrEqualTo(60),
+      );
+    });
 
     testWidgets('content on a tablet', (tester) async {
       await _pumpHome(

@@ -16,6 +16,15 @@ const List<HeroSlide> mockHeroSlides = [
     fromPence: 74500,
   ),
   HeroSlide(
+    slug: 'summer-holidays',
+    title: 'Summer holidays',
+    subtitle: '7 nights in Antalya from Manchester',
+    callToAction: 'View Antalya',
+    link: DealLink('antalya-summer-beach-holiday'),
+    scene: TripScene.island,
+    fromPence: 47900,
+  ),
+  HeroSlide(
     slug: 'world-travel',
     title: 'World travel',
     subtitle: 'Return flights from the UK',
@@ -24,15 +33,6 @@ const List<HeroSlide> mockHeroSlides = [
     link: CategoryLink(HomeCategory.flights),
     scene: TripScene.flight,
     fromPence: 15900,
-  ),
-  HeroSlide(
-    slug: 'summer-vacations',
-    title: 'Summer vacations',
-    subtitle: '7 nights in Antalya from Manchester',
-    callToAction: 'View Antalya',
-    link: DealLink('antalya-summer-beach-holiday'),
-    scene: TripScene.island,
-    fromPence: 47900,
   ),
   HeroSlide(
     slug: 'city-breaks',
