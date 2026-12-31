@@ -89,6 +89,7 @@ class MockHomeRepository implements HomeRepository {
         hotelStars: 4,
         makkahNights: 6,
         madinahNights: 4,
+        mealBasis: 'Bed & Breakfast',
         fromPence: 109500,
       ),
       UmrahPackage(
@@ -97,6 +98,7 @@ class MockHomeRepository implements HomeRepository {
         hotelStars: 3,
         makkahNights: 4,
         madinahNights: 3,
+        mealBasis: 'Bed & Breakfast',
         fromPence: 74500,
       ),
       UmrahPackage(
@@ -105,6 +107,7 @@ class MockHomeRepository implements HomeRepository {
         hotelStars: 5,
         makkahNights: 9,
         madinahNights: 5,
+        mealBasis: 'Bed & Breakfast',
       ),
     ],
     deals: [

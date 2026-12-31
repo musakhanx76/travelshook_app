@@ -128,7 +128,7 @@ The job: show what TravelShook sells, and make it easy to open a trip or contact
 | 3 | Categories | Flights, Holidays, Hajj & Umrah, City breaks, Top destinations. They wrap onto more lines |
 | 4 | Customise your package | One small card that opens the package builder |
 | 5 | Popular destinations | Picture cards that scroll sideways |
-| 6 | Umrah packages | Outlined cards with the Makkah and Madinah nights side by side. Only the first has a picture |
+| 6 | Umrah packages | Outlined cards with the Makkah and Madinah nights side by side, then the meals if known. Only the first has a picture |
 | 7 | Latest deals | Rows with a small picture. The saving is worked out from the two prices |
 | 8 | Flights from the UK | Text rows |
 | 9 | Simple booking process | The website's five steps, then the page's one orange button |

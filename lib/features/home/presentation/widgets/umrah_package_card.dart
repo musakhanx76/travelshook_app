@@ -26,6 +26,7 @@ class UmrahPackageCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = ShadTheme.of(context);
+    final mealBasis = package.mealBasis?.trim() ?? '';
     return HomeTappable(
       onTap: onTap,
       color: theme.colorScheme.background,
@@ -77,6 +78,23 @@ class UmrahPackageCard extends StatelessWidget {
                     ),
                   ],
                 ),
+                if (mealBasis.isNotEmpty) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    spacing: AppSpacing.sm,
+                    children: [
+                      Icon(
+                        LucideIcons.utensils,
+                        size: 20,
+                        color: theme.colorScheme.mutedForeground,
+                      ),
+                      Expanded(
+                        child: Text(mealBasis, style: theme.textTheme.muted),
+                      ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.md),
                 PriceText(pence: package.fromPence),
               ],

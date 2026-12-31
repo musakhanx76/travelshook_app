@@ -62,6 +62,7 @@ final class UmrahPackage extends FeaturedItem {
     required this.hotelStars,
     required this.makkahNights,
     required this.madinahNights,
+    this.mealBasis,
     this.fromPence,
   });
 
@@ -69,6 +70,10 @@ final class UmrahPackage extends FeaturedItem {
   final int hotelStars;
   final int makkahNights;
   final int madinahNights;
+
+  /// The meals included, in words, such as "Bed & Breakfast". The card leaves the
+  /// line out when this is null or blank.
+  final String? mealBasis;
   final int? fromPence;
 
   int get nights => makkahNights + madinahNights;
