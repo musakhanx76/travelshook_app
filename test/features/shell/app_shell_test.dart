@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 import 'package:travelshook_app/core/theme/app_theme.dart';
+import 'package:travelshook_app/features/auth/data/mock_auth_repository.dart';
+import 'package:travelshook_app/features/auth/domain/session.dart';
+import 'package:travelshook_app/features/auth/presentation/auth_providers.dart';
 import 'package:travelshook_app/features/home/data/mock_home_repository.dart';
 import 'package:travelshook_app/features/home/domain/home_link.dart';
 import 'package:travelshook_app/features/home/domain/package_builder.dart';
@@ -10,14 +13,24 @@ import 'package:travelshook_app/features/home/presentation/home_providers.dart';
 import 'package:travelshook_app/features/home/presentation/widgets/hero_carousel.dart';
 import 'package:travelshook_app/features/home/presentation/widgets/package_builder_sheet.dart';
 import 'package:travelshook_app/features/shell/presentation/app_shell.dart';
-import 'package:travelshook_app/features/shell/presentation/shell_providers.dart';
 import 'package:travelshook_app/features/shell/presentation/shell_tab.dart';
+
+class _StartWith extends SessionController {
+  _StartWith(this.session);
+
+  final Session session;
+
+  @override
+  Session build() => session;
+}
+
+const _customer = SignedIn('someone@example.com');
 
 Future<List<HomeLink>> _pump(
   WidgetTester tester, {
   Size size = const Size(390, 844),
   double textScale = 1,
-  bool signedIn = false,
+  Session session = const SignedOut(),
   ValueChanged<PackageInquiryDraft>? onInquiry,
 }) async {
   tester.view
@@ -33,7 +46,10 @@ Future<List<HomeLink>> _pump(
         homeRepositoryProvider.overrideWithValue(
           const MockHomeRepository(delay: Duration.zero),
         ),
-        mockSignedInProvider.overrideWithValue(signedIn),
+        sessionProvider.overrideWith(() => _StartWith(session)),
+        authRepositoryProvider.overrideWithValue(
+          const MockAuthRepository(delay: Duration.zero),
+        ),
       ],
       child: ShadApp(
         theme: AppTheme.light,
@@ -163,11 +179,24 @@ void main() {
   });
 
   testWidgets('Bookings is still a placeholder when signed in', (tester) async {
-    await _pump(tester, signedIn: true);
+    await _pump(tester, session: _customer);
     await tester.tap(_tab(ShellTab.bookings));
     await tester.pumpAndSettle();
     expect(find.text('Sign in to see your bookings'), findsNothing);
     expect(find.textContaining("This page isn't ready yet"), findsOne);
+  });
+
+  testWidgets('Bookings asks for confirmation when the email is unverified', (
+    tester,
+  ) async {
+    final opened = await _pump(
+      tester,
+      session: const Unverified('someone@example.com'),
+    );
+    await tester.tap(_tab(ShellTab.bookings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Confirm email'));
+    expect(opened, const [SignInLink()]);
   });
 
   group('menu', () {
@@ -176,14 +205,14 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final (signedIn, label, link) in const [
-      (false, 'Deals', AllDealsLink()),
-      (false, 'Contact and support', ContactLink()),
-      (false, 'Sign in', SignInLink()),
-      (true, 'Dashboard', DashboardLink()),
+    for (final (session, label, link) in const <(Session, String, HomeLink)>[
+      (SignedOut(), 'Deals', AllDealsLink()),
+      (SignedOut(), 'Contact and support', ContactLink()),
+      (SignedOut(), 'Sign in', SignInLink()),
+      (_customer, 'Dashboard', DashboardLink()),
     ]) {
       testWidgets('$label reports a typed link and closes', (tester) async {
-        final opened = await _pump(tester, signedIn: signedIn);
+        final opened = await _pump(tester, session: session);
         await openMenu(tester);
         await tester.tap(
           find.descendant(of: find.byType(Drawer), matching: find.text(label)),
@@ -193,6 +222,28 @@ void main() {
         expect(find.byType(Drawer), findsNothing);
       });
     }
+
+    testWidgets('Sign out clears the session and the package notes', (
+      tester,
+    ) async {
+      await _pump(tester, session: _customer);
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(AppShell)),
+      );
+      container.read(packageBuilderProvider.notifier).setNotes('Window seat');
+      await tester.tap(_tab(ShellTab.bookings));
+      await tester.pumpAndSettle();
+      await openMenu(tester);
+      await tester.tap(find.text('Sign out'));
+      await tester.pumpAndSettle(const Duration(seconds: 1));
+      expect(container.read(sessionProvider), isA<SignedOut>());
+      expect(container.read(packageBuilderProvider).notes, isEmpty);
+      expect(find.text('Sign in to see your bookings'), findsOne);
+
+      await openMenu(tester);
+      expect(find.text('Sign out'), findsNothing);
+      expect(find.text('Sign in'), findsWidgets);
+    });
 
     testWidgets('Customise package opens the builder', (tester) async {
       final opened = await _pump(tester);

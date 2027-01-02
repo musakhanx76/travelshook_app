@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import 'core/theme/app_theme.dart';
+import 'features/auth/presentation/auth_page.dart';
 import 'features/home/domain/home_link.dart';
 import 'features/home/domain/package_builder.dart';
 import 'features/shell/presentation/app_shell.dart';
@@ -25,16 +26,24 @@ class TravelshookApp extends StatelessWidget {
       // The Builder gives a context below ShadApp, which is where toasts live.
       home: Builder(
         builder: (context) => AppShell(
-          onOpen: (link) => _openPlaceholder(context, link),
+          onOpen: (link) => _open(context, link),
           onInquiry: (draft) => _inquiryPlaceholder(context, draft),
         ),
       ),
     );
   }
 
-  /// Stands in for navigation until the other pages exist. Replace the body
-  /// with a router call that uses `link.path`, or a `switch` over [HomeLink].
-  static void _openPlaceholder(BuildContext context, HomeLink link) {
+  static void _open(BuildContext context, HomeLink link) {
+    if (link is SignInLink) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              AuthPage(onContact: () => _open(context, const ContactLink())),
+        ),
+      );
+      return;
+    }
+    // Stands in for navigation until the other pages exist.
     ShadToaster.of(context).show(
       ShadToast(
         title: const Text("This page isn't ready yet"),

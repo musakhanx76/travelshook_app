@@ -69,6 +69,7 @@ flutter:
   assets:
     - assets/fonts/Jost-OFL.txt
     - assets/fonts/PlusJakartaSans-OFL.txt
+    - assets/images/travelshook_badge.png
 
   fonts:
     - family: Jost

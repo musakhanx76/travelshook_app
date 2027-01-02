@@ -3,8 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
+import '../../../auth/domain/session.dart';
+import '../../../auth/presentation/auth_providers.dart';
 import '../../../home/domain/home_link.dart';
-import '../shell_providers.dart';
+import '../../../home/presentation/home_providers.dart';
 
 /// The menu that slides in from the left. It holds what has no tab of its own.
 class AppMenu extends ConsumerWidget {
@@ -16,7 +18,7 @@ class AppMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ShadTheme.of(context);
-    final signedIn = ref.watch(mockSignedInProvider);
+    final signedIn = ref.watch(sessionProvider) is SignedIn;
     final items = <(IconData, String, HomeLink)>[
       (LucideIcons.tag, 'Deals', const AllDealsLink()),
       (
@@ -66,30 +68,64 @@ class AppMenu extends ConsumerWidget {
               ),
             ),
             for (final (icon, label, link) in items)
-              MergeSemantics(
-                child: Semantics(
-                  button: true,
-                  child: InkWell(
-                    onTap: () {
-                      Navigator.of(context).pop();
-                      onOpen(link);
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(AppSpacing.lg),
-                      child: Row(
-                        spacing: AppSpacing.lg,
-                        children: [
-                          Icon(icon, size: 24, color: theme.colorScheme.link),
-                          Expanded(
-                            child: Text(label, style: theme.textTheme.p),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
+              _MenuItem(
+                icon: icon,
+                label: label,
+                onTap: () {
+                  Navigator.of(context).pop();
+                  onOpen(link);
+                },
+              ),
+            if (signedIn)
+              _MenuItem(
+                icon: LucideIcons.logOut,
+                label: 'Sign out',
+                onTap: () {
+                  ref.read(sessionProvider.notifier).signOut();
+                  // Its notes may be personal, and the next person to use this
+                  // phone must not see them.
+                  ref.read(packageBuilderProvider.notifier).startAgain();
+                  Navigator.of(context).pop();
+                  ShadToaster.of(context)
+                      .show(const ShadToast(title: Text("You've signed out")));
+                },
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MenuItem extends StatelessWidget {
+  const _MenuItem({
+    required this.icon,
+    required this.label,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = ShadTheme.of(context);
+    return MergeSemantics(
+      child: Semantics(
+        button: true,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Row(
+              spacing: AppSpacing.lg,
+              children: [
+                Icon(icon, size: 24, color: theme.colorScheme.link),
+                Expanded(child: Text(label, style: theme.textTheme.p)),
+              ],
+            ),
+          ),
         ),
       ),
     );

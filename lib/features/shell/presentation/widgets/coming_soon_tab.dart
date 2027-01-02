@@ -3,7 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shadcn_ui/shadcn_ui.dart';
 
 import '../../../../core/theme/app_theme.dart';
-import '../shell_providers.dart';
+import '../../../auth/domain/session.dart';
+import '../../../auth/presentation/auth_providers.dart';
 import '../shell_tab.dart';
 
 /// Fills a tab whose page has not been built yet.
@@ -48,20 +49,30 @@ class BookingsTab extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (ref.watch(mockSignedInProvider)) {
-      return ComingSoonTab(
+    return switch (ref.watch(sessionProvider)) {
+      SignedIn() => ComingSoonTab(
         tab: ShellTab.bookings,
         onMenu: onMenu,
         onGoHome: onGoHome,
-      );
-    }
-    return _TabMessage(
-      icon: ShellTab.bookings.icon,
-      title: 'Sign in to see your bookings',
-      body: 'Your trips with Travelshook will be listed here.',
-      onMenu: onMenu,
-      action: ShadButton(onPressed: onSignIn, child: const Text('Sign in')),
-    );
+      ),
+      Unverified() => _TabMessage(
+        icon: ShellTab.bookings.icon,
+        title: 'Confirm your email to see your bookings',
+        body: 'We need to check that the address is yours.',
+        onMenu: onMenu,
+        action: ShadButton(
+          onPressed: onSignIn,
+          child: const Text('Confirm email'),
+        ),
+      ),
+      SignedOut() => _TabMessage(
+        icon: ShellTab.bookings.icon,
+        title: 'Sign in to see your bookings',
+        body: 'Your trips with Travelshook will be listed here.',
+        onMenu: onMenu,
+        action: ShadButton(onPressed: onSignIn, child: const Text('Sign in')),
+      ),
+    };
   }
 }
 
