@@ -63,11 +63,14 @@ Define these once in a single theme file, as a light and a dark `ShadThemeData`.
 
 | Token | Size / line height | Weight | Use |
 |---|---|---|---|
-| `title.large` | 24 / 32 | 600 | Screen title |
+| `display` | 32 / 38 | 600 | Hero slide titles on Home only |
+| `title.large` | 24 / 32 | 600 | Screen title, section headings on Home |
 | `title.medium` | 18 / 26 | 600 | Card title, section heading |
 | `body` | 16 / 24 | 400 | Default |
 | `body.small` | 14 / 20 | 400 | Supporting details |
 | `label` | 14 / 20 | 600 | Buttons, status |
+
+Titles use Jost and everything else uses Plus Jakarta Sans. Both are bundled in `assets/fonts` with their licences. The mapping to `ShadTextTheme` is in `lib/core/theme/app_theme.dart`.
 
 Nothing is smaller than 14. Layouts must still work with the phone's text size at 200%.
 
@@ -114,6 +117,74 @@ Three forms in v1: **Umrah**, **Holiday** and **Flight**. The customer picks one
 - One column on a phone, with the right keyboard for each field (email, phone, number).
 - Never show "Enquiry submitted" as a booking or as confirmed. It only means the team has been emailed.
 
+### Home landing page
+
+The job: show what Travelshook sells, and make it easy to open a trip or contact the team. It follows the website's order and menu names.
+
+| Order | Section | Notes |
+|---|---|---|
+| 1 | Hero | Menu button, name, contact button and the carousel below. No photos until licensed ones are supplied |
+| 2 | Search | Filters the page as you type. Stays at the top while scrolling |
+| 3 | Categories | Flights, Holidays, Hajj & Umrah, City breaks, Top destinations. They wrap onto more lines |
+| 4 | Customise your package | One small card that opens the package builder |
+| 5 | Popular destinations | Picture cards that scroll sideways |
+| 6 | Umrah packages | Outlined cards with the Makkah and Madinah nights side by side, then the meals if known. Only the first has a picture |
+| 7 | Latest deals | Rows with a small picture. The saving is worked out from the two prices |
+| 8 | Flights from the UK | Text rows |
+| 9 | Simple booking process | The website's five steps, then the page's one orange button |
+| 10 | Before you book | Says that trips and prices are examples. The price basis, ATOL and FCDO notes are drafts: hidden unless the app starts with `--dart-define=HOME_DRAFT_NOTICES=true`, and `[CONFIRM]` with the company first |
+
+| State | Shows | Action |
+|---|---|---|
+| Loading | Still grey shapes in the final layout. Hero, search and menu already work | None |
+| Empty | "No trips to show right now" | Contact us |
+| Error | "We couldn't load our trips" | Try again |
+| Offline | "You're offline" | Try again |
+| Refresh failed | Old trips stay, with a "Couldn't refresh" message | Pull again |
+| No search match | "No trips match “...”" | Clear search |
+
+**Carousel.** Four slides, Umrah first, then Summer holidays, World travel and City breaks. Each has a title, one line, short facts, a price and one button.
+
+- Moves on every 6 seconds. Waits while touched, scrolled off screen, on a hidden tab, behind the menu or a sheet, in the background, or paused with the button.
+- Never moves by itself with reduced motion or a screen reader. The arrows then jump straight to the next slide.
+- At large text sizes the drawn scene is left out, so the words have the full width.
+
+**Press feedback.** Pressing a card fades a dark tint and an arrow over its picture. No shadows, blur or `Opacity` layers.
+
+**Photos.** `TripPicture` decodes a photo at the size it is shown and keeps the drawn scene until it is ready. No photos are used yet.
+
+**Motion.** Loading fades into content, the hero folds away when search opens, and press feedback fades: 200 ms each. Slides and scrolling to the top take 400 ms. All are instant when the phone is set to reduce motion. The carousel is the only thing that moves without being asked.
+
+### Package builder
+
+Opens over Home: a sheet from the bottom on a phone, or a 480-wide panel at the side from 720 wide. One section is open at a time, and the running total stays at the bottom. On a short screen or with large text, the total moves to the end of the page.
+
+| Section | Umrah package | Holidays tour | Flight only |
+|---|---|---|---|
+| Trip | Hotel standard, travellers | Destination, hotel standard, travellers | Travellers |
+| Hotel | Makkah and Madinah, each with hotel, room, rooms and nights. Required | One destination, the same choices. Required | Hidden |
+| Flights | Optional | Optional | Required |
+| Transport | Optional | Optional | Hidden |
+| Extras and notes | Optional | Optional | Optional |
+
+Price rules, in `PackageQuote`:
+
+- Every price has a billing basis, and the basis alone decides what it is multiplied by: `per person` by travellers, `per room` by rooms, `per booking` by one. Hotel prices are also multiplied by nights.
+- A missing or zero price shows "Price to be confirmed" and is left out of the sum. The total is then called "Provisional total".
+- The total is also provisional while a required choice is missing, when people do not fit the rooms, or when a sharing price is used for a room that is not full.
+- A warning appears whenever travellers and beds do not match, with a button for the number of rooms that fits.
+- "Send inquiry" closes the sheet and hands a `PackageInquiryDraft` to `onInquiry`. Nothing is sent or saved. The message must not say that anything was sent until it is.
+
+Hotels and prices are made up. Transport names are assumed until the company confirms them.
+
+### Bottom bar and menu
+
+The bar has Home, Flights, Hajj & Umrah and Bookings. The menu button opens a panel with Deals, Customise package, Contact and support, and Sign in (Dashboard when signed in).
+
+Bookings asks for sign-in. When signed in it says that the page is not ready. Signed in is pretend for now: `--dart-define=MOCK_SIGNED_IN=true`.
+
+Links on Home that match a tab switch to it. Tapping Home again closes search and goes to the top. The back button returns to Home before leaving the app. Tabs without a page yet say so and offer a way back.
+
 ## 7. Screen states
 
 Every data screen must have all of these before its task is complete.
@@ -134,5 +205,5 @@ Every data screen must have all of these before its task is complete.
 
 - Say what happened and what to do next. No codes, no "Oops".
 - Use "booking reference" on screen, not `refNumber`.
-- UK spelling, dates as "10 Feb 2027", prices as "£1,250.00".
+- UK spelling, dates as "10 Feb 2027", prices as "£1,250.00". On cards that advertise a price, leave out the pence when they are zero: "From £389 pp".
 - A failed lookup always reads: "We couldn't find a booking with those details." It never hints that the booking exists but belongs to someone else.

@@ -1,79 +1,60 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shadcn_ui/shadcn_ui.dart';
+
+import 'core/theme/app_theme.dart';
+import 'features/home/domain/home_link.dart';
+import 'features/home/domain/package_builder.dart';
+import 'features/shell/presentation/app_shell.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const ProviderScope(child: TravelshookApp()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class TravelshookApp extends StatelessWidget {
+  const TravelshookApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home:  MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  MyHomePage({super.key});
-
-  String _curentPackage = 'com.example.travelshook';
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  final _packagesList= [
-    "Umrah Package",
-    "Holiday Package",
-    "Hajj Package",
-    "holiday Package",
-    "Top Destinations",
-    "flights",
-  ];
-
-  
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar( 
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text("Travelshook Demo Prototype"),
-      ),
-      body: Center(
-       
-        child: Column(
-          
-          mainAxisAlignment: .center,
-          children: [
-            Text("The Packages includes "),
-            Text(
-              "${_packagesList[_counter % _packagesList.length]}",
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
+    return ShadApp(
+      title: 'Travelshook',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system,
+      // The Builder gives a context below ShadApp, which is where toasts live.
+      home: Builder(
+        builder: (context) => AppShell(
+          onOpen: (link) => _openPlaceholder(context, link),
+          onInquiry: (draft) => _inquiryPlaceholder(context, draft),
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+    );
+  }
+
+  /// Stands in for navigation until the other pages exist. Replace the body
+  /// with a router call that uses `link.path`, or a `switch` over [HomeLink].
+  static void _openPlaceholder(BuildContext context, HomeLink link) {
+    ShadToaster.of(context).show(
+      ShadToast(
+        title: const Text("This page isn't ready yet"),
+        description: Text(link.path),
+      ),
+    );
+  }
+
+  /// Stands in for sending. It must not claim that anything was sent.
+  static void _inquiryPlaceholder(
+    BuildContext context,
+    PackageInquiryDraft draft,
+  ) {
+    ShadToaster.of(context).show(
+      ShadToast(
+        title: const Text('Inquiry not sent'),
+        description: Text(
+          'Your ${draft.tripType.label.toLowerCase()} is ready, but this '
+          "preview can't send it yet.",
+        ),
       ),
     );
   }

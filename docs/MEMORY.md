@@ -2,14 +2,14 @@
 
 **Current state of the project.** Update it at the end of every task. Permanent decisions go in [DECISIONS.md](DECISIONS.md).
 
-_Last updated: 24 Dec 2026_
+_Last updated: 26 Dec 2026_
 
 ## Status
 
 | | |
 |---|---|
-| Phase | Setup. Flutter scaffold exists, no features yet |
-| Current task | **TASK-001**: first push to the public repository, then the rest of **TASK-002** |
+| Phase | First screen. The Home landing page works on mock data |
+| Current task | **TASK-014**: Home landing page, reviewed by the person. Not yet confirmed on the Android emulator |
 | Blocked | Live API work (TASK-011), until the API contract is agreed |
 
 ## Tech stack and environment
@@ -37,6 +37,9 @@ _Last updated: 24 Dec 2026_
 - 24 Dec 2026: product definition, research, architecture, starter docs and rules drafted.
 - 24 Dec 2026: local repository created with docs, rules, `CLAUDE.md` and the Flutter scaffold.
 - 24 Dec 2026: five main packages and `material_ui` added, with the import changed. `flutter analyze` and `flutter test` are clean.
+- 26 Dec 2026: Home landing page on mock data, with the theme and fonts it needs. Taps report a typed `HomeLink` and show a placeholder message.
+- 26 Dec 2026: bottom bar with placeholder tabs, hero carousel and press feedback added to Home. Unapproved legal wording is hidden by default.
+- 26 Dec 2026: Bookings replaces Deals in the bottom bar, and Deals moves to a new menu. Package builder added, with an itemised total. It hands over a `PackageInquiryDraft` and sends nothing.
 
 ## Known issues
 
@@ -52,6 +55,11 @@ Backend questions and issues are in `private/BACKEND.md`.
 
 A1 to A9 in [ARCHITECTURE.md section 9](ARCHITECTURE.md#9-what-the-app-expects-from-the-api).
 
+## To confirm with the company
+
+- Transport and extra names in the package builder (`mock_package_catalogue.dart`), and which prices are per person, per room or per booking.
+- How the builder fits with the three enquiry forms in ARCHITECTURE section 11. It is not one of them yet.
+
 ## Next step
 
-Finish the first push, send the first six contract questions, then complete TASK-002.
+Merge Home into `main`, then choose the next screen. Still open from setup: send the first six contract questions and complete TASK-002.
