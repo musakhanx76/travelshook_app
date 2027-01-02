@@ -16,7 +16,7 @@ void main() {
             const MockHomeRepository(delay: Duration.zero),
           ),
         ],
-        child: const TravelShookApp(),
+        child: const TravelshookApp(),
       ),
     );
     await tester.pumpAndSettle();

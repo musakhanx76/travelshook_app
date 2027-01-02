@@ -58,7 +58,7 @@ class BookingsTab extends ConsumerWidget {
     return _TabMessage(
       icon: ShellTab.bookings.icon,
       title: 'Sign in to see your bookings',
-      body: 'Your trips with TravelShook will be listed here.',
+      body: 'Your trips with Travelshook will be listed here.',
       onMenu: onMenu,
       action: ShadButton(onPressed: onSignIn, child: const Text('Sign in')),
     );

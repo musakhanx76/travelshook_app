@@ -52,7 +52,7 @@ class HomeHero extends ConsumerWidget {
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'TravelShook',
+                      'Travelshook',
                       style: theme.textTheme.h3.copyWith(color: onHero),
                     ),
                   ),

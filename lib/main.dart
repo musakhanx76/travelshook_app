@@ -8,16 +8,16 @@ import 'features/home/domain/package_builder.dart';
 import 'features/shell/presentation/app_shell.dart';
 
 void main() {
-  runApp(const ProviderScope(child: TravelShookApp()));
+  runApp(const ProviderScope(child: TravelshookApp()));
 }
 
-class TravelShookApp extends StatelessWidget {
-  const TravelShookApp({super.key});
+class TravelshookApp extends StatelessWidget {
+  const TravelshookApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ShadApp(
-      title: 'TravelShook',
+      title: 'Travelshook',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,

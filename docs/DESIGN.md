@@ -119,7 +119,7 @@ Three forms in v1: **Umrah**, **Holiday** and **Flight**. The customer picks one
 
 ### Home landing page
 
-The job: show what TravelShook sells, and make it easy to open a trip or contact the team. It follows the website's order and menu names.
+The job: show what Travelshook sells, and make it easy to open a trip or contact the team. It follows the website's order and menu names.
 
 | Order | Section | Notes |
 |---|---|---|
