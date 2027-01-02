@@ -14,9 +14,9 @@ The visual system. Widgets use the token names below and never raw colour or siz
 | Item | Known so far | Action |
 |---|---|---|
 | Primary and accent colours | Orange `#F7931E` and blue `#0070A1`, matching the live site. The flight form there uses a stronger orange, `#FF6900` | `[CONFIRM]` against the brand file |
-| Logo and app icon | Round "TH" badge in orange and blue, seen in screenshots | `[CONFIRM]` Ask for SVG or large PNG |
+| Logo and app icon | Round "TH" badge, supplied as a 2500 px PNG. The app uses a 512 px copy, `assets/images/travelshook_badge.png` | Its lettering says "TRAVELS HOOK". `[CONFIRM]` whether a version with the new spelling is coming |
 | Fonts | The website uses Jost for headings and Plus Jakarta Sans for body text | Use the same |
-| Display name | The website title says "Travels Hook", the project says "Travelshook" | `[CONFIRM]` one spelling for the store |
+| Display name | "Travelshook" in the app. The logo and the website title say "Travels Hook" | `[CONFIRM]` one spelling for the store |
 
 Changing any of these later is one edit in the theme file.
 
@@ -179,9 +179,35 @@ Hotels and prices are made up. Transport names are assumed until the company con
 
 ### Bottom bar and menu
 
-The bar has Home, Flights, Hajj & Umrah and Bookings. The menu button opens a panel with Deals, Customise package, Contact and support, and Sign in (Dashboard when signed in).
+The bar has Home, Flights, Hajj & Umrah and Bookings. The menu button opens a panel with Deals, Customise package, Contact and support, and Sign in. When signed in, Dashboard and Sign out replace Sign in.
 
-Bookings asks for sign-in. When signed in it says that the page is not ready. Signed in is pretend for now: `--dart-define=MOCK_SIGNED_IN=true`.
+Bookings asks for sign-in, or for the email to be confirmed. When signed in it says that the page is not ready.
+
+### Sign in
+
+Opens from the menu and the Bookings tab. Email, password with a show and hide button, one orange button, and "Contact us" for people without an account. There is no sign-up and no "Forgot password?" until the API offers them.
+
+| State | Shows |
+|---|---|
+| Empty or badly formed | An error under that box. Nothing is sent |
+| Sending | The aeroplane flies and the button says "Signing in…". A second tap does nothing |
+| Wrong details | "Email or password is incorrect." It never says which one |
+| Offline, too many attempts, server problem | A message above the form |
+| Any failure | What was typed stays |
+| Session ended | "Please sign in again to continue." with the email filled in |
+| Signed in | The button says "Signed in", then the page closes, back to where the customer was |
+| Email not confirmed | "Confirm your email" with Sign in again, Send the email again (then a 60 second wait) and Use another account |
+
+Going back while sending gives up: the customer is not signed in afterwards.
+
+**Badge animation.** `BadgeFlight` shows the logo. While sending, the small aeroplane on its left takes off, turns blue and follows the outer ring, 2.6 seconds a lap, for as long as the request takes.
+
+- On success it slows to a stop in 450 ms, and then the page closes. The session has already changed by then. Only closing waits, on a timer, so a stuck animation cannot hold the customer up.
+- On an error it fades out in 200 ms and the logo is as it was.
+- With reduced motion the logo stays still, the button shows a normal spinner, and the page closes at once.
+- It repaints one small layer. No widget is rebuilt per frame.
+
+Do not redraw or recolour the logo itself. The flying aeroplane is traced from it.
 
 Links on Home that match a tab switch to it. Tapping Home again closes search and goes to the top. The back button returns to Home before leaving the app. Tabs without a page yet say so and offer a way back.
 
@@ -198,8 +224,8 @@ Every data screen must have all of these before its task is complete.
 | **Error** | "We couldn't load your bookings." | Try again |
 | **Refresh failed** | Old content stays, with "Couldn't refresh" | Try again |
 | **Offline** | "You're offline. Check your connection." | Try again |
-| **Session ended (401)** | Login screen with "Please log in again to continue." | Log in |
-| **Email not verified** | "Confirm your email" with the address partly hidden | Send again, Use another account |
+| **Session ended (401)** | Sign in screen with "Please sign in again to continue." | Sign in |
+| **Email not verified** | "Confirm your email" with the address partly hidden | Sign in again, Send the email again, Use another account |
 
 ## 8. Wording
 

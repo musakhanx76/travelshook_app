@@ -2,14 +2,14 @@
 
 **Current state of the project.** Update it at the end of every task. Permanent decisions go in [DECISIONS.md](DECISIONS.md).
 
-_Last updated: 26 Dec 2026_
+_Last updated: 2 Jan 2027_
 
 ## Status
 
 | | |
 |---|---|
-| Phase | First screen. The Home landing page works on mock data |
-| Current task | **TASK-014**: Home landing page, reviewed by the person. Not yet confirmed on the Android emulator |
+| Phase | Screens on mock data. Home is done, and signing in is being reviewed |
+| Current task | **TASK-006**: Sign in, Confirm your email and Sign out, on `feat/auth-login`. Not yet confirmed on the Android emulator |
 | Blocked | Live API work (TASK-011), until the API contract is agreed |
 
 ## Tech stack and environment
@@ -40,6 +40,8 @@ _Last updated: 26 Dec 2026_
 - 26 Dec 2026: Home landing page on mock data, with the theme and fonts it needs. Taps report a typed `HomeLink` and show a placeholder message.
 - 26 Dec 2026: bottom bar with placeholder tabs, hero carousel and press feedback added to Home. Unapproved legal wording is hidden by default.
 - 26 Dec 2026: Bookings replaces Deals in the bottom bar, and Deals moves to a new menu. Package builder added, with an itemised total. It hands over a `PackageInquiryDraft` and sends nothing.
+- 2 Jan 2027: Home merged into `main`.
+- 2 Jan 2027: Sign in, Confirm your email and Sign out on made-up accounts. A real session replaces the `MOCK_SIGNED_IN` switch. Nothing is saved on the phone, so a restart signs out. Flutter's own `Navigator` is enough for now. The router comes with the dashboard.
 
 ## Known issues
 
@@ -62,4 +64,4 @@ A1 to A9 in [ARCHITECTURE.md section 9](ARCHITECTURE.md#9-what-the-app-expects-f
 
 ## Next step
 
-Merge Home into `main`, then choose the next screen. Still open from setup: send the first six contract questions and complete TASK-002.
+Review Sign in and merge `feat/auth-login` into `main`, then choose the next screen. Still open from setup: send the first six contract questions and complete TASK-002.

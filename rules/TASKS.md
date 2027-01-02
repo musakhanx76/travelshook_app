@@ -28,10 +28,10 @@ Only one task is in progress at a time. If a task grows, split it.
 | **001** | Repository, docs and rules | `main` | | **In progress** |
 | 002 | Flutter project and tooling | `chore/flutter-tooling` | 001 | Started |
 | 003 | Theme and shared screen states | `feat/design-system` | 002 | Started |
-| 014 | Home landing page, on mocks | `feat/home-landing` | 002 | **In progress** |
+| 014 | Home landing page, on mocks | `feat/home-landing` | 002 | Done |
 | 004 | Booking model, interface and mock data | `feat/bookings-domain` | 002 | Ready |
 | 005 | Normalizers | `feat/bookings-normalizer` | 004 | Ready |
-| 006 | Session, login and unverified screens, on mocks | `feat/auth-login` | 003 | Ready |
+| 006 | Session, login and unverified screens, on mocks | `feat/auth-login` | 003 | **In progress** |
 | 007 | Merge layer | `feat/bookings-ref-merge` | 004, A6 | Ready |
 | 008 | Dashboard and booking detail, on mocks | `feat/dashboard` | 003, 006, 007 | Ready |
 | 009 | `refNumber` lookup, on mocks | `feat/bookings-ref-lookup` | 007, 008 | Ready |
@@ -127,9 +127,13 @@ Numbered 014 because it was added later. It comes before the other screens.
 
 ## TASK-006: Session, login and unverified screens
 
-- [ ] `sessionProvider` with signed out, unverified and signed in
-- [ ] The router redirects by session state
-- [ ] Tests AUTH-01 to AUTH-05, AUTH-07, AUTH-09 and AUTH-10 on mocks
+- [x] `sessionProvider` with signed out, unverified and signed in
+- [x] Sign in screen with the badge animation, Confirm your email screen, and Sign out in the menu
+- [x] Tests AUTH-01 to AUTH-05, AUTH-07, AUTH-09 and AUTH-10 on mocks, as far as they go without a dashboard or a stored token
+- [ ] Checked on the Android emulator, also with "Remove animations" switched on
+- [ ] Moved to TASK-008, with the dashboard: the router redirects by session state
+
+Made-up accounts are listed in `mock_auth_repository.dart`. Start with `--dart-define=AUTH_MOCK=expired` to see a session that has ended.
 
 ## TASK-007: Merge layer
 

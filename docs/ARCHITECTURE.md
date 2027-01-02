@@ -49,7 +49,7 @@ If you know Django: the widget is the template, the provider is the view, the re
 
 ## 3. Planned `lib/` layout
 
-`core/theme`, `core/format`, `features/home` and `features/shell` exist. Later tasks create the rest.
+`core/theme`, `core/format`, `features/home`, `features/shell` and `features/auth` exist. Later tasks create the rest.
 
 ```
 lib/
@@ -82,7 +82,8 @@ In each feature, `domain` holds models and the repository interface, `data` hold
 | `dioProvider` | `Provider` | One configured Dio for the whole app |
 | `authRepositoryProvider` | `Provider` | Returns the mock or live auth repository |
 | `bookingRepositoryProvider` | `Provider` | Returns the mock or live booking repository |
-| `sessionProvider` | `AsyncNotifier` | Signed out, unverified, or signed in |
+| `sessionProvider` | `Notifier` | Signed out, unverified, or signed in. In memory for now. Becomes an `AsyncNotifier` when it has to read a stored token at start-up |
+| `signInProvider` | `Notifier`, auto-dispose | What the sign-in form is doing. Ends when the form closes |
 | `bookingsProvider` | `AsyncNotifier` | The merged list |
 | `bookingDetailProvider` | `FutureProvider.family` | One booking by ID |
 | `enquiryRepositoryProvider` | `Provider` | Returns the mock or live enquiry repository. Uses its own plain Dio, so the login token is never sent to the website |
